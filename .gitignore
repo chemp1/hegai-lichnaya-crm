@@ -1,0 +1,9 @@
+# твоя переписка и всё посчитанное — в репозиторий не попадает
+data/*
+!data/ПОЛОЖИ-СЮДА-ЭКСПОРТ.md
+out/*
+!out/.gitkeep
+voice.md
+
+.DS_Store
+node_modules/
