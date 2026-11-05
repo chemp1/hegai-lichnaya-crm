@@ -6,7 +6,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, rea
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
+// CRM_HOME и CRM_NOW нужны тестам: отдельная папка данных и фиксированная «сегодняшняя» дата.
+export const ROOT = process.env.CRM_HOME
+  ? resolve(process.env.CRM_HOME)
+  : resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
+export const now = () => (process.env.CRM_NOW ? new Date(process.env.CRM_NOW) : new Date())
 export const DATA_DIR = join(ROOT, 'data')
 export const OUT_DIR = join(ROOT, 'out')
 export const CORPUS_DIR = join(OUT_DIR, 'corpus')

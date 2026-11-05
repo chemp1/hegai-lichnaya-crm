@@ -10,7 +10,7 @@
  * может выкинуть из круга того, с кем ты переписываешься каждый день.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { friendlyErrors,
+import { friendlyErrors, now,
   CONTACTS, CIRCLES, MANUAL, OUT_DIR, parseArgs, plural, readJsonl, readJson, writeJson,
 } from './lib/store.mjs'
 import {
@@ -20,7 +20,7 @@ import {
 friendlyErrors()
 
 const { flags } = parseArgs()
-const NOW = new Date()
+const NOW = now()
 
 if (!existsSync(CONTACTS)) {
   console.error('Сначала импорт: node scripts/import.mjs')

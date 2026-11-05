@@ -290,7 +290,7 @@ table{border-collapse:collapse;width:100%;background:var(--surface)}
 .method h3{font-size:15px;color:var(--ink);margin:22px 0 6px}
 .method code{background:var(--wash);padding:1px 5px;border-radius:4px;font-size:12.5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media(max-width:760px){.two{grid-template-columns:1fr}.bar-row{grid-template-columns:130px 1fr 44px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:130px 1fr 44px}.t-row{grid-template-columns:minmax(0,1fr) auto}.t-nums{grid-column:1/-1;text-align:left;white-space:normal}}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--grid);color:var(--muted);font-size:13px}
 </style></head>
 <body><div class="wrap">

@@ -17,7 +17,7 @@ const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7ffffff
 const pick = (arr) => arr[Math.floor(rnd() * arr.length)]
 const int = (a, b) => a + Math.floor(rnd() * (b - a + 1))
 
-const NOW = new Date('2026-08-27T12:00:00Z')
+const NOW = new Date(process.env.FIXTURE_NOW || '2026-08-27T12:00:00Z')
 const DAY = 86_400_000
 
 const SMALL_TALK = [
@@ -54,7 +54,7 @@ const BROADCAST = [
   'Всем привет! Ищем разработчика в команду, репост приветствуется',
 ]
 
-const ME = { user_id: 777123456, first_name: 'Павел', last_name: 'Тестовый', username: 'testuser', phone_number: '+70000000000' }
+const ME = { user_id: 777123456, first_name: 'Ирина', last_name: 'Тестова', username: 'testuser', phone_number: '+70000000000' }
 
 /**
  * Профили диалогов — так, чтобы каждый механизм скрипта на чём-то сработал:
@@ -81,7 +81,7 @@ const PEOPLE = [
   { name: 'Барбершоп на Мира', kind: 'service', months: [[20, 0]], perMonth: [1, 3], mine: 0.2 },
   { name: 'Andrey Broadcast', kind: 'broadcast', months: [[14, 0]], perMonth: [3, 7], mine: 0 },
   { name: 'Мария Рассылкина', kind: 'broadcast', months: [[10, 0]], perMonth: [2, 5], mine: 0 },
-  { name: 'Павел Тестовый', kind: 'self' },
+  { name: 'Ирина Тестова', kind: 'self' },
 ]
 
 // добор до сорока — обычные редкие знакомые
@@ -182,7 +182,7 @@ for (const person of PEOPLE) {
 // боты, группы и служебный аккаунт — должны быть отсеяны импортом
 await writeChat({ name: 'BotFather', type: 'bot_chat', id: 93372553, messages: [{ id: nextId++, type: 'message', date: '2026-01-01T10:00:00', date_unixtime: '1767258000', from: 'BotFather', from_id: 'user93372553', text: '/start' }] })
 await writeChat({ name: 'Telegram', type: 'personal_chat', id: 777000, messages: [{ id: nextId++, type: 'message', date: '2026-05-01T10:00:00', date_unixtime: '1777629600', from: 'Telegram', from_id: 'user777000', text: 'Login code: 12345' }] })
-await writeChat({ name: 'Чат сообщества', type: 'private_supergroup', id: -1001234567890, messages: [{ id: nextId++, type: 'message', date: '2026-06-01T10:00:00', date_unixtime: '1780308000', from: 'Кто-то', from_id: 'user555', text: 'всем привет' }] })
+await writeChat({ name: 'Чат сообщества', type: 'private_supergroup', id: -4700000001, messages: [{ id: nextId++, type: 'message', date: '2026-06-01T10:00:00', date_unixtime: '1780308000', from: 'Кто-то', from_id: 'user555', text: 'всем привет' }] })
 
 if (BIG) {
   // объём ради проверки памяти: много длинных диалогов

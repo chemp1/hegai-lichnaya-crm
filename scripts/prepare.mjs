@@ -11,7 +11,7 @@
  * содержания — партиями по десять человек в файлах out/batches/.
  */
 import { existsSync, readFileSync, rmSync } from 'node:fs'
-import { friendlyErrors,
+import { friendlyErrors, now,
   CONTACTS, CORPUS_DIR, BATCH_DIR, OUT_DIR, MANUAL,
   ensureDir, parseArgs, plural, readJsonl, readJson, writeJson,
 } from './lib/store.mjs'
@@ -24,7 +24,7 @@ const PER_BATCH = 10
 
 const { flags, opts } = parseArgs()
 const LIMIT = flags.has('all') ? Infinity : parseInt(opts.limit || '400', 10)
-const NOW = new Date()
+const NOW = now()
 
 if (!existsSync(CONTACTS)) {
   console.error('Сначала импорт: node scripts/import.mjs')

@@ -21,7 +21,7 @@ import {
 } from './lib/telegram.mjs'
 import { parseIcs } from './lib/ics.mjs'
 import { parseContactsCsv } from './lib/contacts-csv.mjs'
-import { friendlyErrors,
+import { friendlyErrors, now,
   CONTACTS, CORPUS_DIR, OUT_DIR, ensureDir, findExport, parseArgs, plural, writeJsonl, writeJson,
 } from './lib/store.mjs'
 
@@ -34,7 +34,7 @@ const SESSION_GAP_MS = 24 * 3600 * 1000   // пауза, после которо
 const DAY = 86_400_000
 
 const { flags, opts, positional } = parseArgs()
-const NOW = new Date()
+const NOW = now()
 
 function makeRecord(chat) {
   return {

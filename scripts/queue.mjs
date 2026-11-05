@@ -14,7 +14,7 @@
  * Очередь — это список поводов, а не список задач: писать или нет, решаешь ты.
  */
 import { existsSync, readFileSync } from 'node:fs'
-import { friendlyErrors, CIRCLES, CORPUS_DIR, QUEUE, parseArgs, plural, readJson, writeJson } from './lib/store.mjs'
+import { friendlyErrors, now, CIRCLES, CORPUS_DIR, QUEUE, parseArgs, plural, readJson, writeJson } from './lib/store.mjs'
 import { CIRCLE_TYPE_LABELS, CIRCLE1_MAX_SILENCE_DAYS, COOLING_DEMOTE_TO_3_DAYS } from './lib/circles.mjs'
 
 friendlyErrors()
@@ -88,7 +88,7 @@ for (const c of contacts) {
 
 items.sort((a, b) => b.score - a.score)
 const top = items.slice(0, LIMIT)
-writeJson(QUEUE, { generated_at: new Date().toISOString(), total: items.length, items: top })
+writeJson(QUEUE, { generated_at: now().toISOString(), total: items.length, items: top })
 
 if (!top.length) {
   console.log('Очередь пуста: долгов нет, ближний круг на связи. Так тоже бывает.')
